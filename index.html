@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>نموذج تقييم الوضع الراهن وجاهزية التشغيل — مشروع الخط الإنتاجي الجديد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0047AB;
+      --primary-dark: #003380;
+      --primary-light: #EFF6FF;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-500: #64748B;
+      --slate-300: #CBD5E1;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --success: #15803D;
+      --success-bg: #DCFCE7;
+      --danger: #B91C1C;
+      --danger-bg: #FEE2E2;
+      --radius: 10px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: #F1F5F9;
+      color: var(--slate-900);
+      margin: 0;
+      padding: 20px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+    }
+
+    .form-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 28px;
+      border-bottom: 4px solid var(--primary);
+      background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .doc-meta { font-size: 13px; color: var(--slate-500); }
+    .doc-meta .badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      border: 1px solid #BFDBFE;
+    }
+    .header-title { text-align: center; flex: 1; min-width: 260px; }
+    .header-title h1 { margin: 0; font-size: 20px; font-weight: 800; color: var(--slate-900); }
+    .header-title p { margin: 4px 0 0; font-size: 14px; color: var(--primary); font-weight: 700; }
+    .brand { text-align: left; direction: ltr; }
+    .brand-logo { font-size: 28px; font-weight: 800; letter-spacing: -1px; line-height: 1; }
+    .brand-logo .al { color: #8D9499; }
+    .brand-logo .fnia { color: var(--primary); }
+    .brand-sub { font-size: 11px; color: var(--slate-500); font-weight: 600; }
+
+    .action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 28px;
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .btn-outline { background: #fff; color: var(--slate-700); border-color: var(--slate-300); }
+    .btn-outline:hover { background: var(--slate-100); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #166534; }
+    .btn-danger-outline { background: #fff; color: var(--danger); border-color: #FCA5A5; }
+    .btn-danger-outline:hover { background: var(--danger-bg); }
+
+    .form-body { padding: 24px 28px; }
+    .purpose-box {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      color: var(--slate-700);
+      margin-bottom: 20px;
+    }
+    .purpose-box strong { color: var(--primary-dark); }
+
+    .section { margin-bottom: 24px; border: 1px solid var(--slate-200); border-radius: var(--radius); overflow: hidden; }
+    .section-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-content { padding: 16px; background: #fff; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .full-width { grid-column: 1 / -1; }
+
+    .field label { display: block; font-size: 13px; font-weight: 700; color: var(--slate-700); margin-bottom: 5px; }
+    .field input[type="text"],
+    .field input[type="date"],
+    .field input[type="email"],
+    .field input[type="url"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 8px 11px;
+      border: 1px solid var(--slate-300);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--slate-900);
+    }
+    .field textarea { resize: vertical; min-height: 60px; }
+
+    .options-group { display: flex; flex-wrap: wrap; gap: 12px; padding: 6px 0; }
+    .option-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .option-item input { accent-color: var(--primary); cursor: pointer; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th {
+      background: var(--slate-100);
+      color: var(--slate-900);
+      font-weight: 700;
+      padding: 10px 8px;
+      border: 1px solid var(--slate-300);
+      text-align: center;
+      white-space: nowrap;
+    }
+    td { padding: 8px; border: 1px solid var(--slate-300); vertical-align: middle; }
+    td input, td select, td textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 6px 8px;
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .legend {
+      background: var(--slate-50);
+      border: 1px dashed var(--slate-300);
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: var(--slate-700);
+      margin-bottom: 12px;
+    }
+    .note-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-right: 4px solid #D97706;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #92400E;
+      margin-top: 14px;
+      font-weight: 600;
+    }
+
+    .status-banner { display: none; margin-bottom: 16px; padding: 12px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+    .status-banner.success { display: block; background: var(--success-bg); color: var(--success); border: 1px solid #86EFAC; }
+    .status-banner.error { display: block; background: var(--danger-bg); color: var(--danger); border: 1px solid #FCA5A5; }
+
+    .form-footer {
+      text-align: center;
+      padding: 14px 20px;
+      background: var(--slate-50);
+      border-top: 1px solid var(--slate-200);
+      font-size: 12px;
+      color: var(--slate-500);
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      body { padding: 8px; }
+      .form-body, .form-header, .action-bar { padding: 14px; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .container { box-shadow: none; border: none; max-width: 100%; }
+      .action-bar, .no-print { display: none !important; }
+      .section { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-header">
+      <div class="doc-meta">
+        <div class="badge">برنامج انطلاقة الفنية 4.9.90</div>
+        <div>تاريخ الإصدار: 2026م</div>
+      </div>
+      <div class="header-title">
+        <h1>نموذج تقييم الوضع الراهن وجاهزية التشغيل</h1>
+        <p>مشروع تجهيز وتشغيل الخط الإنتاجي الجديد</p>
+      </div>
+      <div class="brand">
+        <div class="brand-logo"><span class="al">AL</span><span class="fnia">FNIA</span></div>
+        <div class="brand-sub">For Aluminum Industries</div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+        <button type="button" class="btn btn-danger-outline" onclick="resetForm()">🗑️ مسح الحقول</button>
+      </div>
+      <button type="button" class="btn btn-success" id="submitBtn" onclick="submitForm()">📤 إرسال التقييم</button>
+    </div>
+
+    <form id="assessmentForm" class="form-body" onsubmit="return false;">
+      <div id="statusBanner" class="status-banner"></div>
+
+      <div class="purpose-box">
+        <strong>الغرض:</strong> تحديد الوضع الفعلي للخط الجديد ومكوناته ومستلزمات تركيبه وتشغيله، والمدة المتوقعة لبدء الإنتاج، والمعوقات التي تحول دون الاستفادة منه.
+      </div>
+
+      <div class="grid-2" style="margin-bottom:20px;">
+        <div class="field">
+          <label for="projectManager">اسم مسؤول المشروع *</label>
+          <input type="text" id="projectManager" name="projectManager" placeholder="أدخل اسم مسؤول المشروع" required />
+        </div>
+        <div class="field">
+          <label for="assessmentDate">تاريخ التقييم *</label>
+          <input type="date" id="assessmentDate" name="assessmentDate" required />
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span>01 — معلومات مختصرة عن الخط الجديد</span></div>
+        <div class="section-content">
+          <div class="grid-2">
+            <div class="field full-width">
+              <label for="lineType">نوع الخط والعملية الإنتاجية التي سيقوم بها</label>
+              <input type="text" id="lineType" name="lineType" placeholder="وصف موجز لنوع الخط والعملية الإنتاجية" />
+            </div>
+            <div class="field full-width">
+              <label for="targetProducts">المنتجات المستهدف إنتاجها</label>
+              <input type="text" id="targetProducts" name="targetProducts" placeholder="أذكر المنتجات المستهدفة" />
+            </div>
+            <div class="field">
+              <label for="designCapacity">الطاقة الإنتاجية التصميمية</label>
+              <input type="text" id="designCapacity" name="designCapacity" placeholder="مثال: طن / شهر أو وحدة / ساعة" />
+            </div>
+            <div class="field">
+              <label for="stableCapacity">الطاقة المستهدفة بعد الاستقرار</label>
+              <input type="text" id="stableCapacity" name="stableCapacity" placeholder="الطاقة المتوقعة بعد الاستقرار التشغيلي" />
+            </div>
+            <div class="field">
+              <label for="arrivalDate">تاريخ وصول الخط أو بدء تخزينه (إن أمكن)</label>
+              <input type="date" id="arrivalDate" name="arrivalDate" />
+            </div>
+            <div class="field">
+              <label for="currentLocation">موقعه الحالي</label>
+              <input type="text" id="currentLocation" name="currentLocation" placeholder="المخزن / المصنع / الموقع" />
+            </div>
+            <div class="field full-width">
+              <label>الهدف من المشروع</label>
+              <div class="options-group">
+                <label class="option-item"><input type="checkbox" name="projectGoal" value="زيادة الطاقة"> زيادة الطاقة</label>
+                <label class="option-item"><input type="checkbox" name="projectGoal" value="منتجات جديدة"> منتجات جديدة</label>
+                <label class="option-item"><input type="checkbox" name="projectGoal" value="إحلال أو تطوير"> إحلال أو تطوير</label>
+                <label class="option-item"><input type="checkbox" name="projectGoal" value="خفض التكلفة"> خفض التكلفة</label>
+                <label class="option-item"><input type="checkbox" name="projectGoal" value="أخرى"> أخرى</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span>02 — الوضع الراهن للخط والمعدات</span></div>
+        <div class="section-content">
+          <div class="field" style="margin-bottom:14px;">
+            <label>ما الحالة الحالية للخط؟</label>
+            <div class="options-group">
+              <label class="option-item"><input type="radio" name="lineStatus" value="لم يصل بالكامل"> لم يصل بالكامل</label>
+              <label class="option-item"><input type="radio" name="lineStatus" value="مخزن ولم يركب"> مخزن ولم يركب</label>
+              <label class="option-item"><input type="radio" name="lineStatus" value="تركيب جزئي"> تركيب جزئي</label>
+              <label class="option-item"><input type="radio" name="lineStatus" value="مركب"> مركب</label>
+              <label class="option-item"><input type="radio" name="lineStatus" value="تشغيل تجريبي"> تشغيل تجريبي</label>
+              <label class="option-item"><input type="radio" name="lineStatus" value="غير معلوم"> غير معلوم</label>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="field">
+              <label>هل وصلت جميع المعدات والمكونات الرئيسية والملحقات المطلوبة؟</label>
+              <div class="options-group">
+                <label class="option-item"><input type="radio" name="allEquipmentArrived" value="نعم"> نعم</label>
+                <label class="option-item"><input type="radio" name="allEquipmentArrived" value="جزئياً"> جزئياً</label>
+                <label class="option-item"><input type="radio" name="allEquipmentArrived" value="لا"> لا</label>
+                <label class="option-item"><input type="radio" name="allEquipmentArrived" value="غير معلوم"> غير معلوم</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>هل تم حصر المكونات ومطابقتها والتحقق من حالتها بعد التخزين؟</label>
+              <div class="options-group">
+                <label class="option-item"><input type="radio" name="componentsVerified" value="نعم"> نعم</label>
+                <label class="option-item"><input type="radio" name="componentsVerified" value="جزئياً"> جزئياً</label>
+                <label class="option-item"><input type="radio" name="componentsVerified" value="لا"> لا</label>
+                <label class="option-item"><input type="radio" name="componentsVerified" value="غير معلوم"> غير معلوم</label>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="missingComponents">المكونات الناقصة أو المتضررة (إن وجدت)</label>
+              <textarea id="missingComponents" name="missingComponents" placeholder="اذكر أي نواقص أو أضرار تم رصدها..."></textarea>
+            </div>
+            <div class="field">
+              <label for="missingEta">الموعد المتوقع لاستلام النواقص (إن وجدت)</label>
+              <input type="text" id="missingEta" name="missingEta" placeholder="تاريخ أو مدة تقديرية" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span>03 — تقييم جاهزية التركيب والتشغيل</span></div>
+        <div class="section-content">
+          <div class="legend"><strong>مفتاح الرموز:</strong> ن = متحقق | ج = متحقق جزئياً | ل = غير متحقق | غ = غير معلوم | خ = خارج النطاق</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:45%; text-align:right;">متطلب الجاهزية</th>
+                  <th style="width:18%;">الرمز</th>
+                  <th style="width:37%;">المتبقي / الملاحظة</th>
+                </tr>
+              </thead>
+              <tbody id="readinessBody">
+                <tr><td>تحديد الموقع وتجهيز القواعد والمساحة المخصصة للخط.</td><td><select name="r_code_1"><option value="">— اختر —</option><option value="ن">ن</option><option value="ج">ج</option><option value="ل">ل</option><option value="غ">غ</option><option value="خ">خ</option></select></td><td><input type="text" name="r_note_1" /></td></tr>
+                <tr><td>توافر الكهرباء والمرافق والخدمات اللازمة.</td><td><select name="r_code_2"><option value="">— اختر —</option><option value="ن">ن</option><option value="ج">ج</option><option value="ل">ل</option><option value="غ">غ</option><option value="خ">خ</option></select></td><td><input type="text" name="r_note_2" /></td></tr>
+                <tr><td>توافر جميع المعدات والملحقات اللازمة للتركيب.</td><td><select name="r_code_3"><option value="">— اختر —</option><option value="ن">ن</option><option value="ج">ج</option><option value="ل">ل</option><option value="غ">غ</option><option value="خ">خ</option></select></td><td><input type="text" name="r_note_3" /></td></tr>
+                <tr><td>تحديد الجهة الفنية المسؤولة عن التركيب والدعم من المورد.</td><td><select name="r_code_4"><option value="">— اختر —</option><option value="ن">ن</option><option value="ج">ج</option><option value="ل">ل</option><option value="غ">غ</option><option value="خ">خ</option></select></td><td><input type="text" name="r_note_4" /></td></tr>
+                <tr><td>توافر العمالة الفنية والمشغلين وخطة تدريبهم.</td><td><select name="r_code_5"><option value="">— اختر —</option><option value="ن">ن</option><option value="ج">ج</option><option value="ل">ل</option><option value="غ">غ</option><option value="خ">خ</option></select></td><td><input type="text" name="r_note_5" /></td></tr>
+                <tr><td>توافر المواد الخام وأدوات التشغيل وقطع الغيار.</td><td><select name="r_code_6"><option value="">— اختر —</option><option value="ن">ن</option><option value="ج">ج</option><option value="ل">ل</option><option value="غ">غ</option><option value="خ">خ</option></select></td><td><input type="text" name="r_note_6" /></td></tr>
+                <tr><td>جاهزية وسائل الفحص والجودة والسلامة والتكامل مع الخطوط القائمة.</td><td><select name="r_code_7"><option value="">— اختر —</option><option value="ن">ن</option><option value="ج">ج</option><option value="ل">ل</option><option value="غ">غ</option><option value="خ">خ</option></select></td><td><input type="text" name="r_note_7" /></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span>04 — الجدول الزمني المتوقع للتجهيز والتشغيل</span></div>
+        <div class="section-content">
+          <div class="grid-2" style="margin-bottom:12px;">
+            <div class="field"><label for="remainingDuration">المدة المتبقية حتى بدء الإنتاج الفعلي</label><input type="text" id="remainingDuration" name="remainingDuration" /></div>
+            <div class="field"><label for="expectedCommercialDate">موعد بدء الإنتاج التجاري المتوقع</label><input type="date" id="expectedCommercialDate" name="expectedCommercialDate" /></div>
+          </div>
+          <div class="field"><label for="remainingConditions">الشروط المتبقية للجاهزية (إن وجدت)</label><textarea id="remainingConditions" name="remainingConditions"></textarea></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span>05 — المعوقات والمخاطر وأسباب التأخير</span>
+          <button type="button" class="btn btn-outline no-print" style="padding:4px 10px; font-size:12px;" onclick="addObstacleRow()">➕ إضافة صف</button>
+        </div>
+        <div class="section-content">
+          <div class="table-wrap" style="margin-bottom:14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:30%; text-align:right;">المعوق أو السبب</th>
+                  <th style="width:16%;">الأثر</th>
+                  <th style="width:30%; text-align:right;">الحل المقترح</th>
+                  <th style="width:20%; text-align:right;">المسؤول والموعد</th>
+                  <th class="no-print" style="width:4%;">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="obstaclesBody"></tbody>
+            </table>
+          </div>
+          <div class="field"><label for="mainStorageRisk">أهم خطر من استمرار تخزين الخط دون تشغيل</label><textarea id="mainStorageRisk" name="mainStorageRisk"></textarea></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header"><span>06 — الإجراءات العاجلة والدعم المطلوب</span></div>
+        <div class="section-content">
+          <div class="field" style="margin-bottom:10px;"><label for="action1">1.</label><input type="text" id="action1" name="action1" /></div>
+          <div class="field" style="margin-bottom:10px;"><label for="action2">2.</label><input type="text" id="action2" name="action2" /></div>
+          <div class="field" style="margin-bottom:14px;"><label for="action3">3.</label><input type="text" id="action3" name="action3" /></div>
+          <div class="field"><label for="topManagementDecisions">أهم القرارات أو الموارد المطلوبة من الإدارة العليا</label><textarea id="topManagementDecisions" name="topManagementDecisions"></textarea></div>
+          <div class="note-box">⚠️ لا يُعتمد بدء الإنتاج التجاري قبل اجتياز اختبارات القبول والتحقق من الجودة والسلامة واعتماد المختصين.</div>
+        </div>
+      </div>
+    </form>
+
+    <div class="form-footer">ALFNIA For Aluminum Industries — برنامج انطلاقة الفنية 4.9.90</div>
+  </div>
+
+  <script>
+    const DIRECT_SHEET_URL = 'https://script.google.com/macros/s/AKfycbwSrwYx4FOtE0GxyiPz-vXdsQJxDVlPRoZJOqEd45aktCrfzlSrLTbbBWjNpGEX2KIp/exec';
+    const DIRECT_EMAIL = 'mariam90mohammed90@gmail.com';
+
+    document.getElementById('assessmentDate').valueAsDate = new Date();
+    for (let i = 0; i < 3; i++) addObstacleRow();
+
+    function showStatus(msg, type) {
+      const el = document.getElementById('statusBanner');
+      el.textContent = msg;
+      el.className = 'status-banner ' + type;
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function addObstacleRow() {
+      const tbody = document.getElementById('obstaclesBody');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><textarea name="obs_reason" rows="2" placeholder="وصف المعوق أو سبب التأخير"></textarea></td>
+        <td><select name="obs_impact"><option value="">— اختر —</option><option value="مرتفع">مرتفع</option><option value="متوسط">متوسط</option><option value="منخفض">منخفض</option></select></td>
+        <td><textarea name="obs_solution" rows="2" placeholder="الحل المقترح"></textarea></td>
+        <td><input type="text" name="obs_owner" placeholder="الاسم والموعد" /></td>
+        <td class="no-print" style="text-align:center;"><button type="button" class="btn btn-danger-outline" style="padding:4px 8px;" onclick="removeRow(this)">✕</button></td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    function removeRow(btn) {
+      const tbody = document.getElementById('obstaclesBody');
+      if (tbody.rows.length > 1) btn.closest('tr').remove();
+    }
+
+    function resetForm() {
+      const form = document.getElementById('assessmentForm');
+      if (!form) return;
+      form.reset();
+
+      form.querySelectorAll('input[type="text"], input[type="date"], input[type="email"], input[type="url"], input[type="number"], textarea').forEach(el => {
+        el.value = '';
+      });
+      form.querySelectorAll('select').forEach(sel => { sel.selectedIndex = 0; });
+      form.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(inp => { inp.checked = false; });
+
+      const tbody = document.getElementById('obstaclesBody');
+      if (tbody) {
+        tbody.innerHTML = '';
+        for (let i = 0; i < 3; i++) addObstacleRow();
+      }
+
+      document.getElementById('assessmentDate').valueAsDate = new Date();
+      const banner = document.getElementById('statusBanner');
+      banner.textContent = 'تم مسح جميع الخانات بنجاح.';
+      banner.className = 'status-banner success';
+    }
+
+    function collectData() {
+      const form = document.getElementById('assessmentForm');
+      const getVal = id => (document.getElementById(id)?.value || '').trim();
+      const getRadio = name => form.querySelector(`input[name="${name}"]:checked`)?.value || '';
+      const goals = [...form.querySelectorAll('input[name="projectGoal"]:checked')].map(el => el.value);
+
+      const readinessLabels = [
+        'تحديد الموقع وتجهيز القواعد والمساحة',
+        'توافر الكهرباء والمرافق والخدمات',
+        'توافر المعدات والملحقات للتركيب',
+        'تحديد الجهة الفنية المسؤولة عن التركيب ودعم المورد',
+        'توافر العمالة الفنية والمشغلين وخطة التدريب',
+        'توافر المواد الخام وأدوات التشغيل وقطع الغيار',
+        'جاهزية الفحص والجودة والسلامة والتكامل'
+      ];
+      const readiness = readinessLabels.map((label, i) => ({
+        item: label,
+        code: form.querySelector(`select[name="r_code_${i+1}"]`)?.value || '',
+        note: form.querySelector(`input[name="r_note_${i+1}"]`)?.value || ''
+      }));
+
+      const obstacles = [...document.querySelectorAll('#obstaclesBody tr')].map(tr => ({
+        reason: tr.querySelector('[name="obs_reason"]').value.trim(),
+        impact: tr.querySelector('[name="obs_impact"]').value,
+        solution: tr.querySelector('[name="obs_solution"]').value.trim(),
+        owner: tr.querySelector('[name="obs_owner"]').value.trim()
+      })).filter(o => o.reason || o.solution || o.owner);
+
+      return {
+        formTitle: 'نموذج تقييم الوضع الراهن وجاهزية التشغيل - مشروع الخط الإنتاجي الجديد',
+        recipientEmail: DIRECT_EMAIL,
+        projectManager: getVal('projectManager'),
+        assessmentDate: getVal('assessmentDate'),
+        lineType: getVal('lineType'),
+        targetProducts: getVal('targetProducts'),
+        designCapacity: getVal('designCapacity'),
+        stableCapacity: getVal('stableCapacity'),
+        arrivalDate: getVal('arrivalDate'),
+        currentLocation: getVal('currentLocation'),
+        projectGoals: goals,
+        lineStatus: getRadio('lineStatus'),
+        allEquipmentArrived: getRadio('allEquipmentArrived'),
+        componentsVerified: getRadio('componentsVerified'),
+        missingComponents: getVal('missingComponents'),
+        missingEta: getVal('missingEta'),
+        readiness,
+        remainingDuration: getVal('remainingDuration'),
+        expectedCommercialDate: getVal('expectedCommercialDate'),
+        remainingConditions: getVal('remainingConditions'),
+        obstacles,
+        mainStorageRisk: getVal('mainStorageRisk'),
+        urgentActions: [getVal('action1'), getVal('action2'), getVal('action3')].filter(Boolean),
+        topManagementDecisions: getVal('topManagementDecisions'),
+        submittedAt: new Date().toISOString()
+      };
+    }
+
+    async function submitForm() {
+      const manager = document.getElementById('projectManager').value.trim();
+      const dateVal = document.getElementById('assessmentDate').value;
+      if (!manager || !dateVal) {
+        showStatus('يرجى إدخال اسم مسؤول المشروع وتاريخ التقييم قبل الإرسال.', 'error');
+        return;
+      }
+
+      const payload = collectData();
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ جاري الإرسال...';
+
+      try {
+        await fetch(DIRECT_SHEET_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        showStatus('تم الارسال بنجاح', 'success');
+      } catch (err) {
+        showStatus('حدث خطأ أثناء الإرسال. يرجى التحقق من الرابط والاتصال بالإنترنت.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📤 إرسال التقييم';
+      }
+    }
+  </script>
+</body>
+</html>
